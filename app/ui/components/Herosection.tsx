@@ -131,7 +131,7 @@ const HeroSection = () => {
                 variants={item}
                 className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10"
               >
-                <Link href="/medical-records">
+                <Link href="/auth/login">
                   <motion.button
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}

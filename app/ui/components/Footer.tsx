@@ -128,9 +128,9 @@ export function Footer() {
               mt: 2
             }}>
               {[
-                { icon: Phone, text: "+1 (555) 123-4567" },
+                { icon: Phone, text: "+977-1-4210106" },
                 { icon: Mail, text: "support@medipal.com" },
-                { icon: MapPin, text: "123 Healthcare St, Medical City" }
+                { icon: MapPin, text: "Kathmandu, Nepal" }
               ].map((item, index) => (
                 <motion.div
                   key={index}
@@ -400,7 +400,7 @@ export function Footer() {
             color: 'rgba(255, 255, 255, 0.8)'
           }}>
             {[
-              { icon: '🔒', text: 'HIPAA Compliant' },
+              { icon: '🔒', text: 'HIMS Compliant' },
               { icon: '🛡️', text: 'SSL Secured' },
               { icon: '📱', text: 'Mobile Ready' }
             ].map((item, index) => (

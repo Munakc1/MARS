@@ -1,9 +1,10 @@
-"use client";
+'use client';
+
 import { useState } from "react";
 import { 
   Send,
   Smartphone,
-  Download,
+  Download as DownloadIcon,
   MedicalInformation,
   MedicalServices,
   LocalHospital,
@@ -30,6 +31,7 @@ import {
 } from "@mui/material";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 // Medical-optimized theme with improved color palette
 const medicalTheme = createTheme({
@@ -358,7 +360,7 @@ const DownloadSection = () => {
                             </Avatar>
                             <Box>
                               <Typography variant="subtitle1" fontWeight="bold">
-                                Dr. Sarah Johnson
+                                Govinda Kcee
                               </Typography>
                               <Typography variant="body2" color="text.secondary">
                                 Cardiologist
@@ -469,7 +471,7 @@ const DownloadSection = () => {
                       <Notifications color="primary" fontSize="small" />
                       <Box>
                         <Typography variant="body2" fontWeight="medium">New message!</Typography>
-                        <Typography variant="caption" color="text.secondary">Dr. Johnson sent...</Typography>
+                        <Typography variant="caption" color="text.secondary">Govinda Kcee...</Typography>
                       </Box>
                     </Box>
                   </Paper>
@@ -511,8 +513,7 @@ const DownloadSection = () => {
                     fontSize: { xs: '1rem', md: '1.125rem' }
                   }}
                 >
-                  Access your medical history with India's top doctors on the MediPal app. 
-                  Connect with doctors online, available 24/7, from the comfort of your home.
+                  Your emergency medical information is always accessible to first responders when needed.
                 </Typography>
               </motion.div>
               
@@ -539,7 +540,7 @@ const DownloadSection = () => {
                     height: 56,
                     minWidth: 80
                   }}>
-                    <Typography variant="body1" color="text.secondary">+91</Typography>
+                    <Typography variant="body1" color="text.secondary">+977</Typography>
                   </Box>
                   <TextField
                     placeholder="Enter phone number"
@@ -579,87 +580,84 @@ const DownloadSection = () => {
                 </Box>
               </motion.div>
               
-              {/* Download Buttons */}
-              <motion.div 
-                variants={itemVariants}
-                style={{ 
+              {/* Download Buttons Section - Updated to match reference */}
+              <motion.div variants={itemVariants}>
+                <Typography 
+                  variant="body1" 
+                  color="text.secondary"
+                  sx={{ 
+                    mb: 3,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1
+                  }}
+                >
+                  <DownloadIcon color="primary" />
+                  Or download directly from:
+                </Typography>
+                
+                <Box sx={{ 
                   display: 'flex',
-                  flexDirection: isMobile ? 'column' : 'row',
-                  gap: 12
-                }}
-              >
-                {[
-                  { 
-                    label: "Google Play", 
-                    subtext: "GET IT ON",
-                    icon: (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M3 3v18h18V3H3zm16 16H5V5h14v14zM11 7h2v10h-2V7zm-4 2h2v6H7V9zm8 2h2v4h-2v-4z"/>
-                      </svg>
-                    ),
-                    color: '#4285F4'
-                  },
-                  { 
-                    label: "App Store", 
-                    subtext: "Download on the",
-                    icon: (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M14 2a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8v-4a8 8 0 0 1 8-8h4zm0 2h-4a6 6 0 0 0-6 6v4a6 6 0 0 0 6 6h4a6 6 0 0 0 6-6v-4a6 6 0 0 0-6-6zm-1 2h2v6h-2V6zm-4 2h2v4H9V8zm4 2h2v2h-2v-2z"/>
-                      </svg>
-                    ),
-                    color: isDarkMode ? '#ffffff' : '#000000'
-                  }
-                ].map((store, index) => (
-                  <motion.div
-                    key={store.label}
-                    whileHover={{ y: -3 }}
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                    style={{ flex: isMobile ? 1 : 'none' }}
+                  flexDirection: { xs: 'column', sm: 'row' },
+                  gap: 2,
+                  alignItems: 'flex-start'
+                }}>
+                  <Link
+                    href="https://play.google.com/store/apps/details?id=com.practo.fabric"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    passHref
                   >
-                    <Button 
-                      variant="outlined" 
-                      size="large"
+                    <Box 
                       sx={{
-                        height: 64,
-                        borderRadius: 2,
-                        borderColor: 'divider',
-                        bgcolor: 'background.paper',
-                        px: 3,
-                        py: 2,
-                        width: isMobile ? '100%' : 'auto',
-                        textTransform: 'none',
+                        position: 'relative',
+                        width: 160,
+                        height: 48,
                         '&:hover': {
-                          borderColor: 'primary.main',
-                          bgcolor: isDarkMode ? 'action.hover' : 'action.selected'
+                          opacity: 0.9,
+                          transition: 'opacity 0.2s ease'
                         }
                       }}
                     >
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                        <Avatar 
-                          sx={{ 
-                            width: 32, 
-                            height: 32, 
-                            bgcolor: store.color,
-                            color: isDarkMode ? 'text.primary' : 'common.white',
-                            fontSize: 16
-                          }}
-                        >
-                          {store.icon}
-                        </Avatar>
-                        <Box sx={{ textAlign: 'left' }}>
-                          <Typography variant="caption" color="text.secondary">
-                            {store.subtext}
-                          </Typography>
-                          <Typography variant="body1" fontWeight="bold">
-                            {store.label}
-                          </Typography>
-                        </Box>
-                      </Box>
-                    </Button>
-                  </motion.div>
-                ))}
+                      <Image
+                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Download on Google Play"
+                        fill
+                        className="object-contain"
+                      />
+                    </Box>
+                  </Link>
+                  
+                  <Link
+                    href="https://apps.apple.com/in/app/practo/id953772015"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    passHref
+                  >
+                    <Box 
+                      sx={{
+                        position: 'relative',
+                        width: 160,
+                        height: 48,
+                        '&:hover': {
+                          opacity: 0.9,
+                          transition: 'opacity 0.2s ease'
+                        }
+                      }}
+                    >
+                      <Image
+                        src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                        alt="Download on App Store"
+                        fill
+                        className="object-contain"
+                      />
+                    </Box>
+                  </Link>
+                </Box>
               </motion.div>
+
+              {/* Emergency Section */}
+              
             </Box>
           </Box>
         </Container>

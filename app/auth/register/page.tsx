@@ -199,13 +199,43 @@ export default function PatientRegisterPage() {
         setIsLoading(true);
 
         try {
-          // Simulate API call with form data
-          console.log('Submitting form:', formData);
-          await new Promise(resolve => setTimeout(resolve, 1500));
+          // Prepare form data for API
+          const formDataToSend = new FormData();
           
+          // Append all form fields to FormData
+          Object.entries(formData).forEach(([key, value]) => {
+            if (key === 'allergies' || key === 'currentMedications' || key === 'chronicConditions') {
+              // Handle array fields
+              if (Array.isArray(value)) {
+                formDataToSend.append(key, JSON.stringify(value));
+              }
+            } else if (value instanceof File) {
+              // Handle file uploads
+              formDataToSend.append(key, value);
+            } else if (value !== null && value !== undefined) {
+              // Handle regular fields
+              formDataToSend.append(key, value.toString());
+            }
+          });
+
+          // Make API call to your backend
+          const response = await fetch('http://localhost:5000/api/patients/register', {
+            method: 'POST',
+            body: formDataToSend,
+            // Don't set Content-Type header when using FormData,
+            
+            // the browser will set it automatically with the correct boundary
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || 'Registration failed');
+          }
+
           setSnackbar({
             open: true,
-            message: 'Patient registration successful!',
+            message: data.message || 'Patient registration successful!',
             severity: 'success'
           });
           
@@ -213,10 +243,10 @@ export default function PatientRegisterPage() {
           setTimeout(() => {
             router.push('/dashboard');
           }, 2000);
-        } catch (error) {
+        } catch (error: any) {
           setSnackbar({
             open: true,
-            message: 'An error occurred. Please try again.',
+            message: error.message || 'An error occurred. Please try again.',
             severity: 'error'
           });
         } finally {
@@ -419,25 +449,25 @@ export default function PatientRegisterPage() {
         <div className="w-full max-w-4xl space-y-8">
           {/* Logo Header */}
           <div className="flex flex-col items-center">
-  <Link href="/" className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
-    <img 
-      src="/images/logo.png" 
-      alt="MediPortal Logo"
-      className="h-20 w-80 object-contain" 
-    />
-  </Link>
+            <Link href="/" className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+              <img 
+                src="/images/logo.png" 
+                alt="MediPortal Logo"
+                className="h-20 w-80 object-contain" 
+              />
+            </Link>
 
-  <Typography 
-    variant="h4" 
-    className="font-bold text-center mt-[-20px]" // ❗ Negative margin to pull up text
-    sx={{
-      background: 'linear-gradient(90deg, #2A7F62, #3A5E6D)',
-      WebkitBackgroundClip: 'text',
-      WebkitTextFillColor: 'transparent',
-      fontWeight: 700,
-      letterSpacing: '-0.5px',
-    }}
-  >
+            <Typography 
+              variant="h4" 
+              className="font-bold text-center mt-[-20px]"
+              sx={{
+                background: 'linear-gradient(90deg, #2A7F62, #3A5E6D)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontWeight: 700,
+                letterSpacing: '-0.5px',
+              }}
+            >
               Patient Registration
             </Typography>
             <Typography variant="subtitle1" className="text-gray-500 text-center mt-2">

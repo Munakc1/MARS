@@ -61,11 +61,11 @@ import {
 import { ThemeProvider as MuiThemeProvider, createTheme } from "@mui/material/styles";
 import { countries } from "countries-list";
 
-// Define TypeScript interfaces for the data structure
 interface Doctor {
   _id: string;
   fullName: string;
   email: string;
+  password: string;
   phone: string;
   gender: string;
   dateOfBirth: string;
@@ -91,12 +91,6 @@ interface Doctor {
   verificationStatus: string;
   createdAt: string;
   updatedAt: string;
-}
-
-interface ApiResponse {
-  success: boolean;
-  count: number;
-  data: Doctor[];
 }
 
 interface FormData {
@@ -173,96 +167,32 @@ export default function DoctorRegisterPage() {
 
   const router = useRouter();
 
-  // Fetch data from API or JSON file
+  // Fetch initial data for dropdowns
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Try fetching from API first
-        const response = await fetch('http://localhost:5000/api/doctors', {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        });
-
-        if (response.ok) {
-          const data: ApiResponse = await response.json();
-          // Extract unique values for dropdowns
-          const uniqueSpecializations = Array.from(new Set(
-            data.data.flatMap(doctor => doctor.specialization)
-          ));
-          const uniqueDays = Array.from(new Set(
-            data.data.flatMap(doctor => doctor.availableDays)
-          ));
-          const uniquePayments = Array.from(new Set(
-            data.data.flatMap(doctor => doctor.paymentMethods)
-          ));
-          const uniqueDistricts = Array.from(new Set(
-            data.data.map(doctor => doctor.citizenshipIssuedDistrict)
-          ));
-
-          setSpecializations(uniqueSpecializations);
-          setAvailableDays(uniqueDays);
-          setPaymentMethods(uniquePayments);
-          setNepaliDistricts(uniqueDistricts);
-        } else {
-          throw new Error('API fetch failed');
-        }
-      } catch (error) {
-        console.error('API fetch error:', error);
-        // Fallback to local JSON file
-        try {
-          const response = await fetch('/mock/data.json');
-          if (response.ok) {
-            const data: ApiResponse = await response.json();
-            const uniqueSpecializations = Array.from(new Set(
-              data.data.flatMap(doctor => doctor.specialization)
-            ));
-            const uniqueDays = Array.from(new Set(
-              data.data.flatMap(doctor => doctor.availableDays)
-            ));
-            const uniquePayments = Array.from(new Set(
-              data.data.flatMap(doctor => doctor.paymentMethods)
-            ));
-            const uniqueDistricts = Array.from(new Set(
-              data.data.map(doctor => doctor.citizenshipIssuedDistrict)
-            ));
-
-            setSpecializations(uniqueSpecializations);
-            setAvailableDays(uniqueDays);
-            setPaymentMethods(uniquePayments);
-            setNepaliDistricts(uniqueDistricts);
-          } else {
-            throw new Error('JSON fetch failed');
-          }
-        } catch (jsonError) {
-          console.error('JSON fetch error:', jsonError);
-          // Fallback to default values if both API and JSON fail
-          setSpecializations([
-            'Cardiology', 'Dermatology', 'Endocrinology', 'Family Medicine',
-            'Gastroenterology', 'General Surgery', 'Internal Medicine', 'Neurology',
-            'Obstetrics/Gynecology', 'Oncology', 'Ophthalmology', 'Orthopedics',
-            'Otolaryngology', 'Pediatrics', 'Psychiatry', 'Pulmonology',
-            'Radiology', 'Urology'
-          ]);
-          setAvailableDays([
-            'Sunday', 'Monday', 'Tuesday', 'Wednesday',
-            'Thursday', 'Friday', 'Saturday'
-          ]);
-          setPaymentMethods([
-            'Cash', 'Credit Card', 'Debit Card', 'Mobile Payment',
-            'Bank Transfer', 'Insurance'
-          ]);
-          setNepaliDistricts([
-            'Kathmandu', 'Pokhara', 'Lalitpur', 'Bhaktapur', 'Biratnagar', 'Birgunj',
-            'Dharan', 'Bharatpur', 'Janakpur', 'Butwal', 'Hetauda', 'Dhangadhi',
-            'Nepalgunj', 'Itahari', 'Tulsipur', 'Birendranagar', 'Ghorahi', 'Kalaiya'
-          ]);
-        }
-      }
-    };
-
-    fetchData();
+    // Set default values for dropdowns
+    setSpecializations([
+      'Cardiology', 'Dermatology', 'Endocrinology', 'Family Medicine',
+      'Gastroenterology', 'General Surgery', 'Internal Medicine', 'Neurology',
+      'Obstetrics/Gynecology', 'Oncology', 'Ophthalmology', 'Orthopedics',
+      'Otolaryngology', 'Pediatrics', 'Psychiatry', 'Pulmonology',
+      'Radiology', 'Urology'
+    ]);
+    
+    setAvailableDays([
+      'Sunday', 'Monday', 'Tuesday', 'Wednesday',
+      'Thursday', 'Friday', 'Saturday'
+    ]);
+    
+    setPaymentMethods([
+      'Cash', 'Credit Card', 'Debit Card', 'Mobile Payment',
+      'Bank Transfer', 'Insurance'
+    ]);
+    
+    setNepaliDistricts([
+      'Kathmandu', 'Pokhara', 'Lalitpur', 'Bhaktapur', 'Biratnagar', 'Birgunj',
+      'Dharan', 'Bharatpur', 'Janakpur', 'Butwal', 'Hetauda', 'Dhangadhi',
+      'Nepalgunj', 'Itahari', 'Tulsipur', 'Birendranagar', 'Ghorahi', 'Kalaiya'
+    ]);
   }, []);
 
   const countriesList = Object.values(countries).map(country => country.name);
@@ -364,17 +294,55 @@ export default function DoctorRegisterPage() {
         setIsLoading(true);
 
         try {
-          // Simulate API call with form data
-          const response = await fetch('http://localhost:5000/api/doctors', {
+          // Create FormData for file uploads
+          const formDataToSend = new FormData();
+          
+          // Append all form fields
+          formDataToSend.append('fullName', formData.fullName);
+          formDataToSend.append('email', formData.email);
+          formDataToSend.append('password', formData.password);
+          formDataToSend.append('phone', formData.phone);
+          formDataToSend.append('gender', formData.gender);
+          formDataToSend.append('dateOfBirth', formData.dateOfBirth);
+          formDataToSend.append('licenseNumber', formData.licenseNumber);
+          formData.specialization.forEach(spec => formDataToSend.append('specialization', spec));
+          formDataToSend.append('yearsOfExperience', formData.yearsOfExperience);
+          formDataToSend.append('hospital', formData.hospital);
+          formDataToSend.append('qualifications', formData.qualifications);
+          formData.availableDays.forEach(day => formDataToSend.append('availableDays', day));
+          formDataToSend.append('consultationFee', formData.consultationFee);
+          formData.paymentMethods.forEach(method => formDataToSend.append('paymentMethods', method));
+          formDataToSend.append('address', formData.address);
+          formDataToSend.append('city', formData.city);
+          formDataToSend.append('country', formData.country);
+          formDataToSend.append('postalCode', formData.postalCode);
+          formDataToSend.append('citizenshipNumber', formData.citizenshipNumber);
+          formDataToSend.append('citizenshipIssuedDistrict', formData.citizenshipIssuedDistrict);
+          
+          // Append files if they exist
+          if (formData.licenseDocument) {
+            formDataToSend.append('licenseDocument', formData.licenseDocument);
+          }
+          if (formData.degreeDocument) {
+            formDataToSend.append('degreeDocument', formData.degreeDocument);
+          }
+          if (formData.citizenshipDocument) {
+            formDataToSend.append('citizenshipDocument', formData.citizenshipDocument);
+          }
+          if (formData.profilePhoto) {
+            formDataToSend.append('profilePhoto', formData.profilePhoto);
+          }
+
+          const response = await fetch('http://localhost:5000/api/doctors/register', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(formData),
+            body: formDataToSend,
+            // Don't set Content-Type header when using FormData, the browser will set it automatically
           });
 
+          const responseData = await response.json();
+
           if (!response.ok) {
-            throw new Error('Registration failed');
+            throw new Error(responseData.message || 'Registration failed');
           }
 
           setSnackbar({
@@ -386,10 +354,10 @@ export default function DoctorRegisterPage() {
           setTimeout(() => {
             router.push('/dashboard');
           }, 2000);
-        } catch (error) {
+        } catch (error: any) {
           setSnackbar({
             open: true,
-            message: 'An error occurred. Please try again.',
+            message: error.message || 'An error occurred. Please try again.',
             severity: 'error'
           });
         } finally {

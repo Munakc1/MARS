@@ -309,13 +309,7 @@ export function MedicalNavbar() {
           {/* Right Side Actions */}
           <div className="flex items-center space-x-4 md:space-x-6">
             {/* Theme Toggle */}
-            <IconButton 
-              onClick={toggleTheme} 
-              color="inherit"
-              sx={{ display: { xs: 'none', sm: 'flex' } }}
-            >
-              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </IconButton>
+           
 
             {/* Notifications */}
             <IconButton 
@@ -345,14 +339,21 @@ export function MedicalNavbar() {
                   }
                 }}
               >
+                <Link href="/profile-account">
                 <MenuItem onClick={handleMenuClose}>
                   <User className="mr-2 h-4 w-4" />
                   <span>Profile</span>
                 </MenuItem>
+                </Link>
+
+                   <Link href="/appointments">
                 <MenuItem onClick={handleMenuClose}>
                   <Calendar className="mr-2 h-4 w-4" />
                   <span>My Appointments</span>
                 </MenuItem>
+                </Link>
+
+                 <Link href="/medical-records">
                 <MenuItem onClick={handleMenuClose}>
                   <FileText className="mr-2 h-4 w-4" />
                   <span>Medical History</span>
@@ -365,6 +366,7 @@ export function MedicalNavbar() {
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Logout</span>
                 </MenuItem>
+                </Link>
               </MuiMenu>
             </div>
 

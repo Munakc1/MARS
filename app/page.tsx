@@ -1,3 +1,5 @@
+
+import { Navbar } from './ui/components/Navbar';
 import HeroSection from './ui/components/Herosection';
 
 import PatientTestimonials from './ui/components/PatientTestimonials';
@@ -10,8 +12,10 @@ import MobileAppPromotion from './ui/components/MobileAppPromotion';
 export default function Home() {
   return (
     <main>
+      <Navbar />
       <HeroSection />
-      <PatientTestimonials />
+      <PatientTestimonials className="w-full" />
+
       <MobileAppPromotion />
     
 

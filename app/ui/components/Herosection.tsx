@@ -1,11 +1,13 @@
 "use client";
 import { ArrowRight, Shield, Users, Clock, Heart, Activity, Stethoscope, Pill } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 
 const HeroSection = () => {
+  const router = useRouter();
   const theme = useTheme();
 
   // Animation variants
@@ -33,26 +35,34 @@ const HeroSection = () => {
 
   const features = [
     {
+      path: "/medical-records",
       icon: <Users className="h-8 w-8 text-[#2A7F62]" />,
       title: "Patient Management",
       description: "Comprehensive patient records with secure access and real-time updates."
     },
     {
+      path: "/appointments",
       icon: <Clock className="h-8 w-8 text-[#2A7F62]" />,
       title: "Smart Scheduling",
       description: "Automated appointment scheduling with reminders and conflict detection."
     },
     {
+      path: "/health-analytics",
       icon: <Heart className="h-8 w-8 text-[#2A7F62]" />,
       title: "Health Analytics",
       description: "AI-powered insights and trends from patient data and medical history."
     },
     {
+      path: "/vaccination",
       icon: <Pill className="h-8 w-8 text-[#2A7F62]" />,
       title: "Vaccine Tracking",
       description: "Complete immunization records with automated reminders for boosters."
     }
   ];
+
+  const handleFeatureClick = (path: string) => {
+    router.push(path);
+  };
 
   return (
     <Box
@@ -105,7 +115,7 @@ const HeroSection = () => {
                     className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#3A5E6D] text-white backdrop-blur-md border border-[#3A5E6D]"
                   >
                     <Shield className="h-5 w-5" />
-                    <span className="text-sm">HIPAA Compliant</span>
+                    <span className="text-sm">HIMS Compliant</span>
                   </motion.div>
                 </div>
               </motion.div>
@@ -152,13 +162,15 @@ const HeroSection = () => {
                   </motion.button>
                 </Link>
 
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="text-[#3A5E6D] border border-[#3A5E6D] px-6 py-3 rounded-lg hover:bg-[#F5F9F8] transition-all font-medium"
-                >
-                  View Demo
-                </motion.button>
+                <Link href="/demo">
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="text-[#3A5E6D] border border-[#3A5E6D] px-6 py-3 rounded-lg hover:bg-[#F5F9F8] transition-all font-medium"
+                  >
+                    View Demo
+                  </motion.button>
+                </Link>
               </motion.div>
 
               {/* Stats */}
@@ -196,7 +208,8 @@ const HeroSection = () => {
                   key={index}
                   variants={item}
                   whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0,0,0,0.1)" }}
-                  className="p-6 rounded-xl bg-[#F5F9F8] border border-[#E2E8F0] hover:border-[#3A5E6D]/30 transition-all shadow-sm"
+                  className="p-6 rounded-xl bg-[#F5F9F8] border border-[#E2E8F0] hover:border-[#3A5E6D]/30 transition-all shadow-sm cursor-pointer"
+                  onClick={() => handleFeatureClick(feature.path)}
                 >
                   <div className="mb-4">
                     {feature.icon}
